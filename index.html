@@ -1,215 +1,310 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gustavo. Data Science</title>
-<meta name="description" content="Portfólio de análises exploratórias, modelos de machine learning e dashboards.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #EEF2F0;
-    --ink: #16302B;
-    --muted: #55696A;
-    --line: #C9D4D1;
-    --accent: #3158D6;
-    --accent-soft: #DCE4FA;
-    --head: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #101C1A; --ink: #E6EFEC; --muted: #93A8A4; --line: #2A3D3A;
-      --accent: #8FA8FF; --accent-soft: #1E2A4D;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: var(--body); font-size: 1.125rem; line-height: 1.65;
-  }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 1.5rem; }
-
-  header.top { padding: 1.25rem 0; }
-  header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-  .brand { font-family: var(--head); font-weight: 800; font-size: 1.1rem; text-decoration: none; color: var(--ink); }
-  nav a { font-family: var(--head); font-weight: 500; font-size: 1rem; margin-left: 1.25rem; color: var(--ink); text-decoration: none; }
-  nav a:hover { color: var(--accent); }
-
-  .hero { position: relative; padding: 4rem 0 5rem; overflow: hidden; }
-  .hero svg { position: absolute; right: -20px; top: 10px; width: min(460px, 70vw); height: auto; opacity: .9; pointer-events: none; }
-  .hero .dot { fill: var(--accent); }
-  .hero .trend { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 2 7; stroke-linecap: round; fill: none; }
-  .hero .axis { stroke: var(--line); stroke-width: 2; }
-  .hero h1 {
-    position: relative; font-family: var(--head); font-weight: 800;
-    font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.02; letter-spacing: -0.03em;
-    margin: 0 0 1.5rem; max-width: 12em;
-  }
-  .hero p { position: relative; max-width: 34em; color: var(--muted); margin: 0 0 1.75rem; }
-  .btn {
-    display: inline-block; font-family: var(--head); font-weight: 700; font-size: 1rem;
-    background: var(--ink); color: var(--bg); padding: .75rem 1.4rem; border-radius: 999px; text-decoration: none;
-  }
-  .btn:hover { background: var(--accent); color: #fff; }
-  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); margin-left: .5rem; }
-  .btn.ghost:hover { background: var(--ink); color: var(--bg); }
-
-  section { padding: 3rem 0; border-top: 1px solid var(--line); }
-  h2 { font-family: var(--head); font-weight: 700; font-size: 2rem; letter-spacing: -0.02em; margin: 0 0 1.75rem; }
-
-  .project { display: grid; grid-template-columns: 1fr auto; gap: .5rem 2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
-  .project:first-of-type { padding-top: 0; }
-  .project h3 { font-family: var(--head); font-weight: 700; font-size: 1.35rem; margin: 0 0 .35rem; letter-spacing: -0.01em; }
-  .project p { margin: 0 0 .6rem; color: var(--muted); font-size: 1.05rem; }
-  .tools { font-family: var(--head); font-size: .9rem; color: var(--muted); }
-  .kind {
-    align-self: start; font-family: var(--head); font-weight: 700; font-size: .85rem;
-    background: var(--accent-soft); color: var(--accent); padding: .2rem .75rem; border-radius: 999px; white-space: nowrap;
-  }
-  .links { grid-column: 1 / -1; font-family: var(--head); font-weight: 500; }
-  .links a { margin-right: 1.25rem; }
-
-  .about { display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem; }
-  .about ul { list-style: none; margin: 0; padding: 0; font-family: var(--head); }
-  .about li { padding: .4rem 0; border-bottom: 1px solid var(--line); }
-  .about h3 { font-family: var(--head); font-size: 1rem; margin: 0 0 .5rem; }
-
-  footer { padding: 2.5rem 0 3rem; color: var(--muted); font-size: .95rem; border-top: 1px solid var(--line); }
-
-  @media (max-width: 640px) {
-    .about { grid-template-columns: 1fr; }
-    .project { grid-template-columns: 1fr; }
-    .hero svg { opacity: .35; }
-    nav a { margin: 0 1rem 0 0; }
-    .btn.ghost { margin: .75rem 0 0; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gustavo Soares — Data Science &amp; Analytics</title>
+  <meta name="description" content="Portfólio de análises exploratórias, inferência estatística, modelos de machine learning e dashboards.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#">Gustavo Soares</a>
-    <nav aria-label="Principal">
-      <a href="#projetos">Projetos</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#contato">Contato</a>
-    </nav>
-  </div>
-</header>
+  <!-- TOP BAR ARQUITETÔNICA -->
+  <header class="topbar">
+    <a class="topbar-brand" href="#">
+      <span class="sigil-badge" aria-hidden="true">
+        <!-- Emblema: Círculo + Triângulo Alquímico + Sigma -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <polygon points="12,3 21,19 3,19" stroke="#D6D5C9" stroke-width="1.3"/>
+          <circle cx="12" cy="14" r="3" stroke="#A22C29" stroke-width="1.4"/>
+          <line x1="12" y1="3" x2="12" y2="11" stroke="#B9BAA3" stroke-width="1" stroke-dasharray="1.5 1.5"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Gustavo Soares</span>
+        <span class="brand-role">Data Science &amp; Analytics</span>
+      </span>
+    </a>
 
-<main>
-  <div class="hero">
-    <div class="wrap">
-      <svg viewBox="0 0 460 340" aria-hidden="true">
-        <line class="axis" x1="30" y1="310" x2="440" y2="310"/>
-        <line class="axis" x1="30" y1="20" x2="30" y2="310"/>
-        <path class="trend" d="M40 285 C160 250 260 170 435 40"/>
-        <g class="dot">
-          <circle cx="70" cy="270" r="6"/><circle cx="105" cy="290" r="6"/><circle cx="130" cy="240" r="6"/>
-          <circle cx="170" cy="255" r="6"/><circle cx="205" cy="205" r="6"/><circle cx="235" cy="225" r="6"/>
-          <circle cx="270" cy="160" r="6"/><circle cx="300" cy="185" r="6"/><circle cx="330" cy="120" r="6"/>
-          <circle cx="365" cy="95" r="6"/><circle cx="395" cy="70" r="6"/><circle cx="420" cy="55" r="6"/>
+    <nav class="topbar-nav" aria-label="Navegação principal">
+      <a href="#projetos"><span>01</span> Projetos</a>
+      <a href="#sobre"><span>02</span> Sobre</a>
+      <a href="#contato"><span>03</span> Contato</a>
+      <a href="https://github.com/gus-analytics" target="_blank" rel="noopener"><span>04</span> GitHub</a>
+    </nav>
+
+    <div class="topbar-meta">
+      <span>Page: <strong>Home</strong></span>
+      <a class="index-box" href="#projetos">Index <span class="plus-box">+</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-label="Apresentação">
+      <div class="margin-marks" aria-hidden="true">
+        <span class="mark-dot">▪</span>
+        <span>+</span>
+        <span>+</span>
+        <span>+</span>
+        <span>+</span>
+      </div>
+
+      <!-- Geometria Hermética + Diagramas Estatísticos ao fundo -->
+      <svg class="hero-canvas" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <!-- Círculos celestiais / astrolábio -->
+        <g stroke="#B9BAA3" fill="none" opacity="0.16">
+          <circle cx="760" cy="390" r="310" stroke-width="1"/>
+          <circle cx="760" cy="390" r="240" stroke-width="1" stroke-dasharray="4 8"/>
+          <circle cx="760" cy="390" r="150" stroke-width="1"/>
+          <!-- Triângulos alquímicos invertidos (estrela hermética) -->
+          <polygon points="760,80 1028,545 492,545" stroke-width="1"/>
+          <polygon points="760,700 492,235 1028,235" stroke-width="0.9" stroke-dasharray="3 6"/>
+          <!-- Eixos cardeais -->
+          <line x1="360" y1="390" x2="1160" y2="390" stroke-width="0.8"/>
+          <line x1="760" y1="40" x2="760" y2="740" stroke-width="0.8"/>
+        </g>
+
+        <!-- Curva Normal / Distribuição atravessando o diagrama -->
+        <path d="M 180 560 C 420 560, 560 550, 640 360 C 690 240, 725 180, 760 180 C 795 180, 830 240, 880 360 C 960 550, 1100 560, 1340 560"
+              fill="none" stroke="#A22C29" stroke-width="1.8" opacity="0.55"/>
+
+        <!-- Pontos de dispersão e nós -->
+        <g fill="#A22C29" opacity="0.85">
+          <circle cx="760" cy="180" r="4"/>
+          <circle cx="640" cy="360" r="3.5"/>
+          <circle cx="880" cy="360" r="3.5"/>
+          <circle cx="545" cy="480" r="3"/>
+          <circle cx="975" cy="480" r="3"/>
         </g>
       </svg>
-      <h1>Transformo dados em respostas e ações factuais!</h1>
-      <p>Sou Gustavo, aqui você encontra todos os meus projetos incluindo análises exploratórias, modelos e dashboards, com código e raciocínio à mostra!</p>
-      <a class="btn" href="#projetos">Ver projetos</a>
-      <a class="btn ghost" href="#contato">Falar comigo</a>
-    </div>
-  </div>
 
-  <section id="projetos">
-    <div class="wrap">
-      <h2>Projetos</h2>
+      <div class="wrap hero-top-content">
+        <div class="hero-manifesto">
+          <p class="hero-kicker">Dados · Probabilidade · Código Aberto</p>
+          <p>
+            Transformo dados em respostas e ações factuais. Aqui você encontra meus estudos de caso,
+            análises exploratórias, modelos e dashboards — com código, método e raciocínio à mostra.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#projetos">Explorar projetos →</a>
+            <a class="btn btn-ghost" href="#contato">Falar comigo</a>
+          </div>
+        </div>
 
-      <article class="project">
-        <div>
-          <h3>What Drives Google Play App Ratings?</h3>
-          <p>Neste projeto, procurei descobrir quais fatores influenciam o rating de um app na Play Store, 
-            e porquê isso importa para o desenvolvedor de apps.</p>
-          <span class="tools">Python, pandas, seaborn, scikit.statistics</span>
-        </div>
-        <span class="kind">Notebook</span>
-        <div class="links">
-          <a href="google_analysis.html">Ler análise</a>
-          <a href="https://github.com/doppioanalytics/google-play-store-app-ratings-analysis"> Código no GitHub</a>
-        </div>
-      </article>
-
-     <!--  <article class="project">
-        <div>
-          <h3>Título do seu projeto de modelagem</h3>
-          <p>Qual problema o modelo resolve, quais algoritmos você comparou e qual foi o resultado.</p>
-          <span class="tools">Python, scikit-learn</span>
-        </div>
-        <span class="kind">Machine learning</span>
-        <div class="links">
-          <a href="#">Ler análise</a>
-          <a href="#">Código no GitHub</a>
-        </div>
-      </article>
-      -->
-
-      <!-- <article class="project">
-        <div>
-          <h3>Título do seu dashboard</h3>
-          <p>O que o dashboard mostra e quem poderia usá-lo para tomar decisões.</p>
-          <span class="tools">Streamlit, plotly</span>
-        </div>
-        <span class="kind">Dashboard</span>
-        <div class="links">
-          <a href="#">Abrir dashboard</a>
-          <a href="#">Código no GitHub</a>
-        </div>
-      </article>
-      -->
-    </div>
-  </section>
-
-  <section id="sobre">
-    <div class="wrap about">
-      <div>
-        <h2>Sobre</h2>
-        <p>Analista de Dados com experiência em Crédito, Energia e Riscos, atualmente aprendendo o básico de Ciência de Dados - 
-        como alguns modelos de regressão linear, logística e métodos para classificação. Tenho muito interesse em trabalhar com problemas de categorização e classificação, e inferência estatística.</p>
+        <!-- Caixas HUD com teoremas (substituindo as caixas de detecção da ref 1) -->
+        <aside class="theorem-hud" aria-label="Anotações matemáticas">
+          <div class="hud-box">
+            <span class="hud-label">● bayes_theorem · 0.95</span>
+            <span class="hud-formula">P(A|B) = P(B|A)·P(A) / P(B)</span>
+            <span class="hud-sub">Atualização de crença sob evidência</span>
+          </div>
+          <div class="hud-box">
+            <span class="hud-label">● clt_convergence · ∞</span>
+            <span class="hud-formula">√n (X̄ₙ − μ) → N(0, σ²)</span>
+            <span class="hud-sub">Ordem emergindo do ruído</span>
+          </div>
+        </aside>
       </div>
-      <div>
-        <h3>Ferramentas</h3>
-        <ul>
-          <li>Python</li>
-          <li>SQL</li>
-          <li>pandas, numpy, seaborn e scikit-learn</li>
-          <li>Streamlit</li>
-          <li>Power BI, AWS QuickSight</li>
-          <li>Databricks</li>
-          <li>Git e GitHub</li>
-        </ul>
+
+      <div class="hero-display-wrap">
+        <h1 class="hero-display">
+          gustavo soares<span class="mark-sup" aria-hidden="true">☉</span>
+        </h1>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="contato">
+    <!-- PROJETOS (GRADE EDITORIAL DE 3 COLUNAS) -->
+    <section id="projetos" class="section">
+      <div class="wrap">
+        <div class="section-kicker">
+          <span>Latest // Projetos Selecionados</span>
+          <span>[ 03 Registros ]</span>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- CARD 1: ESPAÇO PARA O PROJETO CARRO-CHEFE -->
+          <article class="card card-featured">
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span>12.2026</span>
+                <span class="card-tag-featured">Destaque</span>
+              </div>
+              <span class="card-plus">+</span>
+            </div>
+            <h3>
+              <a href="projeto-template.html">Projeto Carro-Chefe (Em desenvolvimento)</a>
+            </h3>
+            <a class="card-plate" href="projeto-template.html" aria-label="Abrir projeto em destaque">
+              <!-- Gravura SVG: Grade solar/geométrica -->
+              <svg viewBox="0 0 360 225" fill="none">
+                <rect width="360" height="225" fill="#111915"/>
+                <g stroke="#B9BAA3" opacity="0.22">
+                  <line x1="0" y1="180" x2="360" y2="180"/>
+                  <line x1="40" y1="25" x2="40" y2="205"/>
+                  <circle cx="180" cy="112" r="68"/>
+                  <circle cx="180" cy="112" r="44" stroke-dasharray="3 5"/>
+                  <polygon points="180,44 238,146 122,146"/>
+                </g>
+                <path d="M 40 175 L 95 162 L 135 102 L 180 65 L 225 98 L 270 155 L 330 175"
+                      stroke="#A22C29" stroke-width="2.2" fill="rgba(162, 44, 41, 0.14)"/>
+                <text x="16" y="24" fill="#B9BAA3" font-family="IBM Plex Mono" font-size="10">FIG. 01 // FEATURED_CASE</text>
+              </svg>
+            </a>
+            <p>
+              Espaço reservado para o seu projeto principal — com problema de negócio, metodologia estatística,
+              código reprodutível e leitura guiada no formato de ensaio técnico.
+            </p>
+            <div class="card-links">
+              <a href="projeto-template.html">Ver template</a>
+              <a href="https://github.com/gus-analytics" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <!-- CARD 2: GOOGLE PLAY APP RATINGS (SEU PROJETO ATUAL) -->
+          <article class="card">
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span>2026</span>
+                <span>Notebook · EDA</span>
+              </div>
+              <span class="card-plus">+</span>
+            </div>
+            <h3>
+              <a href="google_analysis.html">What Drives Google Play App Ratings?</a>
+            </h3>
+            <a class="card-plate" href="google_analysis.html" aria-label="Ler análise Google Play App Ratings">
+              <!-- Gravura SVG: Scatter + regressão -->
+              <svg viewBox="0 0 360 225" fill="none">
+                <rect width="360" height="225" fill="#111915"/>
+                <g stroke="#B9BAA3" opacity="0.2">
+                  <line x1="36" y1="190" x2="330" y2="190"/>
+                  <line x1="36" y1="30" x2="36" y2="190"/>
+                  <line x1="36" y1="110" x2="330" y2="110" stroke-dasharray="2 6"/>
+                </g>
+                <path d="M 48 170 Q 170 140 315 58" stroke="#D6D5C9" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <g fill="#A22C29">
+                  <circle cx="72" cy="162" r="4"/><circle cx="104" cy="174" r="4"/>
+                  <circle cx="132" cy="138" r="4"/><circle cx="168" cy="144" r="4"/>
+                  <circle cx="198" cy="112" r="4"/><circle cx="230" cy="120" r="4"/>
+                  <circle cx="264" cy="86" r="4"/><circle cx="298" cy="70" r="4"/>
+                </g>
+                <text x="16" y="24" fill="#B9BAA3" font-family="IBM Plex Mono" font-size="10">FIG. 02 // PLAY_STORE_EDA</text>
+              </svg>
+            </a>
+            <p>
+              Investigação dos fatores que influenciam a nota de um aplicativo na Play Store e por que
+              essas variáveis importam nas decisões de produto de quem desenvolve apps.
+            </p>
+            <div class="card-links">
+              <a href="google_analysis.html">Ler análise</a>
+              <a href="https://github.com/doppioanalytics/google-play-store-app-ratings-analysis" target="_blank" rel="noopener">Código no GitHub</a>
+            </div>
+          </article>
+
+          <!-- CARD 3: PRÓXIMO MODELO / DASHBOARD -->
+          <article class="card">
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span>Em breve</span>
+                <span>Machine Learning</span>
+              </div>
+              <span class="card-plus">+</span>
+            </div>
+            <h3>
+              <a href="#contato">Classificação &amp; Inferência Estatística</a>
+            </h3>
+            <div class="card-plate" aria-hidden="true">
+              <!-- Gravura SVG: Fronteira de decisão / sigilo -->
+              <svg viewBox="0 0 360 225" fill="none">
+                <rect width="360" height="225" fill="#111915"/>
+                <g stroke="#B9BAA3" opacity="0.2">
+                  <rect x="65" y="42" width="230" height="140"/>
+                  <line x1="65" y1="182" x2="295" y2="42"/>
+                  <circle cx="180" cy="112" r="52" stroke-dasharray="2 5"/>
+                </g>
+                <path d="M 70 170 C 140 168, 165 112, 180 112 C 195 112, 220 56, 290 54"
+                      stroke="#A22C29" stroke-width="2"/>
+                <text x="16" y="24" fill="#B9BAA3" font-family="IBM Plex Mono" font-size="10">FIG. 03 // SIGMOID_DRAFT</text>
+              </svg>
+            </div>
+            <p>
+              Espaço reservado para próximo experimento envolvendo regressão logística, métricas de
+              classificação e interpretabilidade de modelos com scikit-learn.
+            </p>
+            <div class="card-links">
+              <a href="https://github.com/gus-analytics" target="_blank" rel="noopener">Acompanhar no GitHub</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="section">
+      <div class="wrap about-grid">
+        <div>
+          <p class="section-kicker">02 // Sobre</p>
+          <h2>Rigor analítico com curiosidade pelos padrões ocultos.</h2>
+          <p class="about-lead">
+            Analista de Dados com experiência em Crédito, Energia e Riscos, atualmente aprofundando os
+            fundamentos de Ciência de Dados — modelos de regressão linear, logística, métodos de classificação
+            e inferência estatística.
+          </p>
+          <p class="about-sub">
+            Gosto de transformar bases confusas em decisões mensuráveis, sempre documentando hipóteses,
+            premissas e limitações. Entre um modelo e outro, me interesso por matemática formal e sistemas
+            simbólicos antigos.
+          </p>
+        </div>
+
+        <div>
+          <p class="section-kicker">Ferramentas // Stack</p>
+          <ul class="stack-list">
+            <li>Python <span>pandas · numpy · seaborn</span></li>
+            <li>Modelagem <span>scikit-learn · scipy.stats</span></li>
+            <li>Dados &amp; Cloud <span>SQL · Databricks</span></li>
+            <li>Visualização <span>Power BI · AWS QuickSight</span></li>
+            <li>Apps &amp; Deploy <span>Streamlit · Git · GitHub</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="section">
+      <div class="wrap contact-block">
+        <p class="section-kicker">03 // Contato</p>
+        <h2>Vamos conversar sobre dados?</h2>
+        <div class="contact-links">
+          <a class="contact-item" href="mailto:gugas_soares@hotmail.com">
+            <span>E-mail</span>
+            <strong>gugas_soares@hotmail.com</strong>
+          </a>
+          <a class="contact-item" href="https://github.com/gus-analytics" target="_blank" rel="noopener">
+            <span>GitHub</span>
+            <strong>github.com/gus-analytics</strong>
+          </a>
+          <a class="contact-item" href="https://www.linkedin.com/in/gustavo-soares-dataanalytics/" target="_blank" rel="noopener">
+            <span>LinkedIn</span>
+            <strong>/in/gustavo-soares-dataanalytics</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
     <div class="wrap">
-      <h2>Contato</h2>
-      <p>
-        <a href="mailto:gugas_soares@hotmail.com">gugas_soares@hotmail.com</a><br>
-        <a href="https://github.com/gus-analytics">github.com/gus-analytics</a><br>
-        <a href="https://www.linkedin.com/in/gustavo-soares-dataanalytics/">linkedin.com/in/gustavo-soares-dataanalytics</a>
-      </p>
+      <span>© 2026 Gustavo Soares — Q.E.D. ∎</span>
+      <span>HTML5 · CSS3 · Dark Editorial</span>
     </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">© 2026 Gustavo Soares</div>
-</footer>
+  </footer>
 
 </body>
 </html>
