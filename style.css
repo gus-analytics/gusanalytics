@@ -1,0 +1,984 @@
+:root {
+  /* Sua paleta principal */
+  --bg: #0A100D;
+  --bg-elev: #111915;
+  --ink: #D6D5C9;
+  --muted: #B9BAA3;
+  --accent: #A22C29;
+  --accent-deep: #902923;
+
+  /* Linhas e transparências derivadas da paleta */
+  --line: rgba(185, 186, 163, 0.2);
+  --line-strong: rgba(185, 186, 163, 0.42);
+  --accent-glow: rgba(162, 44, 41, 0.22);
+
+  /* Tipografia */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+a:hover {
+  color: #fff;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* =========================
+   TOP BAR ARQUITETÔNICA
+   ========================= */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(10, 16, 13, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: stretch;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1.75rem;
+  text-decoration: none;
+  border-right: 1px solid var(--line);
+}
+
+.sigil-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.topbar-brand:hover .sigil-badge {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.brand-role {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.topbar-nav {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  gap: 0.25rem 2.25rem;
+  padding: 0.7rem 2rem;
+  align-content: center;
+  border-right: 1px solid var(--line);
+}
+
+.topbar-nav a {
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  font-size: 0.73rem;
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.topbar-nav a span {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.topbar-nav a:hover {
+  color: var(--muted);
+}
+
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.85rem 1.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+}
+
+.topbar-meta strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.index-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.plus-box {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* =========================
+   HERO (ESTILO REF 1)
+   ========================= */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  background-image:
+    linear-gradient(to right, rgba(185, 186, 163, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(185, 186, 163, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Marcações laterais "+" estilo editorial */
+.margin-marks {
+  position: absolute;
+  left: 1.5rem;
+  top: 12%;
+  bottom: 24%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.margin-marks .mark-dot {
+  color: var(--accent);
+}
+
+/* Arte de fundo: Geometria Ocultista + Anotações de Teoremas */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-top-content {
+  position: relative;
+  z-index: 3;
+  padding-top: 3.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.hero-manifesto {
+  max-width: 480px;
+  background: rgba(10, 16, 13, 0.78);
+  border: 1px solid var(--line);
+  padding: 1.4rem 1.6rem;
+  backdrop-filter: blur(4px);
+}
+
+.hero-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.hero-manifesto p {
+  margin: 0 0 1.25rem;
+  color: var(--ink);
+  font-size: 0.98rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.65rem 1.15rem;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.btn:hover {
+  background: var(--accent-deep);
+  border-color: var(--ink);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: rgba(185, 186, 163, 0.08);
+  border-color: var(--accent);
+}
+
+/* Caixas de teorema (inspiradas nas caixas de detecção do Ian) */
+.theorem-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.hud-box {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  background: rgba(10, 16, 13, 0.72);
+  padding: 0.85rem 1.1rem;
+  min-width: 240px;
+}
+
+/* Cantoneiras da caixa HUD */
+.hud-box::before,
+.hud-box::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--accent);
+  border-style: solid;
+}
+
+.hud-box::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.hud-box::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+.hud-label {
+  display: inline-block;
+  background: var(--accent-deep);
+  color: var(--ink);
+  padding: 0.12rem 0.45rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+
+.hud-formula {
+  display: block;
+  color: var(--ink);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.hud-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 0.68rem;
+  margin-top: 0.25rem;
+}
+
+/* Nome gigante na base da tela */
+.hero-display-wrap {
+  position: relative;
+  z-index: 3;
+  padding: 2rem 2rem 1rem;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hero-display {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 11.2vw, 10.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  text-transform: lowercase;
+  color: var(--ink);
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.hero-display .mark-sup {
+  display: inline-grid;
+  place-items: center;
+  width: clamp(1.8rem, 3.6vw, 3.4rem);
+  height: clamp(1.8rem, 3.6vw, 3.4rem);
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 2vw, 1.7rem);
+  font-weight: 400;
+  margin-left: 0.2em;
+  margin-top: 0.15em;
+}
+
+/* =========================
+   SEÇÃO PROJETOS (ESTILO REF 2)
+   ========================= */
+.section {
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 2.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-strong);
+  padding-top: 0.85rem;
+}
+
+.card-featured {
+  border-top-color: var(--accent);
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.card-meta-left {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.card-tag-featured {
+  color: var(--ink);
+  background: var(--accent-deep);
+  padding: 0.08rem 0.4rem;
+}
+
+.card-plus {
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.card h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.15rem;
+}
+
+.card h3 a {
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.card h3 a:hover {
+  color: var(--muted);
+}
+
+.card-plate {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.card:hover .card-plate {
+  border-color: var(--accent);
+}
+
+.card-plate svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.card p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+.card-links {
+  display: flex;
+  gap: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+
+/* =========================
+   SEÇÃO SOBRE & CONTATO
+   ========================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 4rem;
+}
+
+.about-grid h2,
+.contact-block h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.25rem;
+}
+
+.about-lead {
+  font-size: 1.08rem;
+  color: var(--ink);
+  margin: 0 0 1.25rem;
+}
+
+.about-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.stack-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.stack-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.stack-list li span {
+  color: var(--muted);
+}
+
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.contact-item {
+  border: 1px solid var(--line);
+  padding: 1.15rem 1.25rem;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: var(--bg-elev);
+}
+
+.contact-item:hover {
+  border-color: var(--accent);
+}
+
+.contact-item span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.contact-item strong {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+footer {
+  padding: 2rem 0 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* =========================
+   PÁGINA DE PROJETO / ESSAY (ESTILO REF 3 E 4)
+   ========================= */
+.essay-hero {
+  position: relative;
+  padding: 4rem 0 4.5rem;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  background-image: radial-gradient(rgba(185, 186, 163, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.essay-hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.essay-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+}
+
+.pill-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.9rem 0.3rem 0.45rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(10, 16, 13, 0.85);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  margin-bottom: 2.25rem;
+}
+
+.pill-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+}
+
+.pill-dot::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.meta-box {
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  padding: 0.15rem 0.55rem;
+  background: rgba(10, 16, 13, 0.8);
+}
+
+.meta-status {
+  background: var(--accent-deep);
+  color: var(--ink);
+  padding: 0.18rem 0.55rem;
+}
+
+.essay-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 5.8vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0 0 1.4rem;
+  color: var(--ink);
+}
+
+.essay-lead {
+  max-width: 620px;
+  font-size: 1.08rem;
+  color: var(--muted);
+  margin: 0 0 2.25rem;
+}
+
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.keyword {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(10, 16, 13, 0.85);
+  color: var(--ink);
+}
+
+/* Layout de leitura em 2 colunas (Ref 4) */
+.essay-body-wrap {
+  padding: 4rem 0 5rem;
+}
+
+.essay-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 740px);
+  gap: 4.5rem;
+  align-items: start;
+}
+
+.toc {
+  position: sticky;
+  top: 5.5rem;
+  font-family: var(--font-mono);
+}
+
+.toc-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 1rem;
+}
+
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.toc li {
+  border-bottom: 1px solid var(--line);
+}
+
+.toc a {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 0.5rem;
+  padding: 0.7rem 0;
+  font-size: 0.76rem;
+  text-decoration: none;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.toc a:hover {
+  color: var(--ink);
+}
+
+.toc a span {
+  color: var(--accent);
+}
+
+/* Caixa de sumário / série no topo do texto */
+.series-box {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.series-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.hatch-bar {
+  flex: 1;
+  height: 8px;
+  background: repeating-linear-gradient(
+    -55deg,
+    rgba(185, 186, 163, 0.3),
+    rgba(185, 186, 163, 0.3) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 2rem;
+  font-size: 0.86rem;
+  font-family: var(--font-mono);
+}
+
+.series-item {
+  color: var(--muted);
+  display: flex;
+  gap: 0.7rem;
+}
+
+.series-item.active {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.series-item.active span {
+  color: var(--accent);
+}
+
+/* Texto do artigo + letra capitular */
+.prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+  margin: 3rem 0 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.prose p {
+  margin: 0 0 1.35rem;
+  color: var(--ink);
+  font-size: 1.03rem;
+}
+
+.dropcap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.7rem;
+  line-height: 0.82;
+  padding: 0.15rem 0.65rem 0 0;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  padding: 0.12rem 0.42rem;
+  border-radius: 3px;
+  color: var(--ink);
+}
+
+.theorem-callout {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-elev);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.theorem-callout .callout-label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+
+/* =========================
+   RESPONSIVIDADE
+   ========================= */
+@media (max-width: 960px) {
+  .topbar {
+    grid-template-columns: 1fr auto;
+  }
+  .topbar-meta {
+    display: none;
+  }
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .essay-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .toc {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .wrap {
+    padding: 0 1.25rem;
+  }
+  .topbar {
+    grid-template-columns: 1fr;
+  }
+  .topbar-brand {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-nav {
+    border-right: none;
+    grid-template-rows: auto;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 1.25rem;
+  }
+  .hero-top-content {
+    flex-direction: column;
+    padding-top: 2rem;
+  }
+  .margin-marks {
+    display: none;
+  }
+  .projects-grid,
+  .about-grid,
+  .contact-links,
+  .series-grid {
+    grid-template-columns: 1fr;
+  }
+}
